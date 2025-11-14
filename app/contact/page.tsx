@@ -40,18 +40,29 @@ export default function ContactPage() {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1500))
     console.log("Form data:", data)
-    // For now, we'll just simulate success
+
+    // info@innovatechit.com, zatial takto, api sa pripojí na endpoint neskor
+    const email = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      body: JSON.stringify({
+        to_email: "info@innovatechit.com",
+        from_email: data.email,
+        subject: "Nová správa: " + data.name,
+        message: data.message,
+      }),
+    })
+
     setSubmitStatus("success")
     setIsSubmitting(false)
     reset()
-    setTimeout(() => setSubmitStatus(null), 5000) // Clear status after 5s
+    setTimeout(() => setSubmitStatus(null), 5000) // cistý status na 5s
   }
 
   return (
     <div className="flex flex-col min-h-screen">
       <SiteHeader />
       <main className="flex-1">
-        {/* Hero Section for Contact Page */}
+        {/* Hero Section */}
         <section className="w-full py-20 md:py-32 bg-muted/30 relative overflow-hidden">
           <div className="animated-hero-grid absolute inset-0 -z-10 h-full w-full bg-white dark:bg-black bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_40%,transparent_100%)]"></div>
           <div className="container px-4 md:px-6 relative">
